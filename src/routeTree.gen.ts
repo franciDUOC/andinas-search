@@ -16,11 +16,13 @@ import { Route as AuthenticatedBodegaRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedEscanearRouteImport } from './routes/_authenticated/escanear'
 import { Route as AuthenticatedMisOrdenesRouteImport } from './routes/_authenticated/mis-ordenes'
 import { Route as AuthenticatedOperarioRouteImport } from './routes/_authenticated/operario'
+import { Route as AuthenticatedRegistroOrdenesRouteImport } from './routes/_authenticated/registro-ordenes'
 import { Route as AuthenticatedReportarRouteImport } from './routes/_authenticated/reportar'
 import { Route as AuthenticatedSupervisorRouteImport } from './routes/_authenticated/supervisor'
 import { Route as AuthenticatedTecnicoRouteImport } from './routes/_authenticated/tecnico'
 import { Route as AuthenticatedMaquinaCodigoRouteImport } from './routes/_authenticated/maquina.$codigo'
 import { Route as AuthenticatedOrdenIdRouteImport } from './routes/_authenticated/orden.$id'
+import { Route as AuthenticatedReportesCodigoRouteImport } from './routes/_authenticated/reportes.$codigo'
 import { Route as AuthenticatedMaquinaCodigoHistorialRouteImport } from './routes/_authenticated/maquina.$codigo_.historial'
 
 const IndexRoute = IndexRouteImport.update({
@@ -57,6 +59,12 @@ const AuthenticatedOperarioRoute = AuthenticatedOperarioRouteImport.update({
   path: '/operario',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedRegistroOrdenesRoute =
+  AuthenticatedRegistroOrdenesRouteImport.update({
+    id: '/registro-ordenes',
+    path: '/registro-ordenes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedReportarRoute = AuthenticatedReportarRouteImport.update({
   id: '/reportar',
   path: '/reportar',
@@ -83,6 +91,12 @@ const AuthenticatedOrdenIdRoute = AuthenticatedOrdenIdRouteImport.update({
   path: '/orden/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedReportesCodigoRoute =
+  AuthenticatedReportesCodigoRouteImport.update({
+    id: '/reportes/$codigo',
+    path: '/reportes/$codigo',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMaquinaCodigoHistorialRoute =
   AuthenticatedMaquinaCodigoHistorialRouteImport.update({
     id: '/maquina/$codigo_/historial',
@@ -97,11 +111,13 @@ export interface FileRoutesByFullPath {
   '/escanear': typeof AuthenticatedEscanearRoute
   '/mis-ordenes': typeof AuthenticatedMisOrdenesRoute
   '/operario': typeof AuthenticatedOperarioRoute
+  '/registro-ordenes': typeof AuthenticatedRegistroOrdenesRoute
   '/reportar': typeof AuthenticatedReportarRoute
   '/supervisor': typeof AuthenticatedSupervisorRoute
   '/tecnico': typeof AuthenticatedTecnicoRoute
   '/maquina/$codigo': typeof AuthenticatedMaquinaCodigoRoute
   '/orden/$id': typeof AuthenticatedOrdenIdRoute
+  '/reportes/$codigo': typeof AuthenticatedReportesCodigoRoute
   '/maquina/$codigo/historial': typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 export interface FileRoutesByTo {
@@ -111,11 +127,13 @@ export interface FileRoutesByTo {
   '/escanear': typeof AuthenticatedEscanearRoute
   '/mis-ordenes': typeof AuthenticatedMisOrdenesRoute
   '/operario': typeof AuthenticatedOperarioRoute
+  '/registro-ordenes': typeof AuthenticatedRegistroOrdenesRoute
   '/reportar': typeof AuthenticatedReportarRoute
   '/supervisor': typeof AuthenticatedSupervisorRoute
   '/tecnico': typeof AuthenticatedTecnicoRoute
   '/maquina/$codigo': typeof AuthenticatedMaquinaCodigoRoute
   '/orden/$id': typeof AuthenticatedOrdenIdRoute
+  '/reportes/$codigo': typeof AuthenticatedReportesCodigoRoute
   '/maquina/$codigo/historial': typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 export interface FileRoutesById {
@@ -127,11 +145,13 @@ export interface FileRoutesById {
   '/_authenticated/escanear': typeof AuthenticatedEscanearRoute
   '/_authenticated/mis-ordenes': typeof AuthenticatedMisOrdenesRoute
   '/_authenticated/operario': typeof AuthenticatedOperarioRoute
+  '/_authenticated/registro-ordenes': typeof AuthenticatedRegistroOrdenesRoute
   '/_authenticated/reportar': typeof AuthenticatedReportarRoute
   '/_authenticated/supervisor': typeof AuthenticatedSupervisorRoute
   '/_authenticated/tecnico': typeof AuthenticatedTecnicoRoute
   '/_authenticated/maquina/$codigo': typeof AuthenticatedMaquinaCodigoRoute
   '/_authenticated/orden/$id': typeof AuthenticatedOrdenIdRoute
+  '/_authenticated/reportes/$codigo': typeof AuthenticatedReportesCodigoRoute
   '/_authenticated/maquina/$codigo_/historial': typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 export interface FileRouteTypes {
@@ -143,11 +163,13 @@ export interface FileRouteTypes {
     | '/escanear'
     | '/mis-ordenes'
     | '/operario'
+    | '/registro-ordenes'
     | '/reportar'
     | '/supervisor'
     | '/tecnico'
     | '/maquina/$codigo'
     | '/orden/$id'
+    | '/reportes/$codigo'
     | '/maquina/$codigo/historial'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -157,11 +179,13 @@ export interface FileRouteTypes {
     | '/escanear'
     | '/mis-ordenes'
     | '/operario'
+    | '/registro-ordenes'
     | '/reportar'
     | '/supervisor'
     | '/tecnico'
     | '/maquina/$codigo'
     | '/orden/$id'
+    | '/reportes/$codigo'
     | '/maquina/$codigo/historial'
   id:
     | '__root__'
@@ -172,11 +196,13 @@ export interface FileRouteTypes {
     | '/_authenticated/escanear'
     | '/_authenticated/mis-ordenes'
     | '/_authenticated/operario'
+    | '/_authenticated/registro-ordenes'
     | '/_authenticated/reportar'
     | '/_authenticated/supervisor'
     | '/_authenticated/tecnico'
     | '/_authenticated/maquina/$codigo'
     | '/_authenticated/orden/$id'
+    | '/_authenticated/reportes/$codigo'
     | '/_authenticated/maquina/$codigo_/historial'
   fileRoutesById: FileRoutesById
 }
@@ -237,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOperarioRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/registro-ordenes': {
+      id: '/_authenticated/registro-ordenes'
+      path: '/registro-ordenes'
+      fullPath: '/registro-ordenes'
+      preLoaderRoute: typeof AuthenticatedRegistroOrdenesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/reportar': {
       id: '/_authenticated/reportar'
       path: '/reportar'
@@ -272,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOrdenIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reportes/$codigo': {
+      id: '/_authenticated/reportes/$codigo'
+      path: '/reportes/$codigo'
+      fullPath: '/reportes/$codigo'
+      preLoaderRoute: typeof AuthenticatedReportesCodigoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/maquina/$codigo_/historial': {
       id: '/_authenticated/maquina/$codigo_/historial'
       path: '/maquina/$codigo/historial'
@@ -287,11 +327,13 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedEscanearRoute: typeof AuthenticatedEscanearRoute
   AuthenticatedMisOrdenesRoute: typeof AuthenticatedMisOrdenesRoute
   AuthenticatedOperarioRoute: typeof AuthenticatedOperarioRoute
+  AuthenticatedRegistroOrdenesRoute: typeof AuthenticatedRegistroOrdenesRoute
   AuthenticatedReportarRoute: typeof AuthenticatedReportarRoute
   AuthenticatedSupervisorRoute: typeof AuthenticatedSupervisorRoute
   AuthenticatedTecnicoRoute: typeof AuthenticatedTecnicoRoute
   AuthenticatedMaquinaCodigoRoute: typeof AuthenticatedMaquinaCodigoRoute
   AuthenticatedOrdenIdRoute: typeof AuthenticatedOrdenIdRoute
+  AuthenticatedReportesCodigoRoute: typeof AuthenticatedReportesCodigoRoute
   AuthenticatedMaquinaCodigoHistorialRoute: typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 
@@ -300,11 +342,13 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedEscanearRoute: AuthenticatedEscanearRoute,
   AuthenticatedMisOrdenesRoute: AuthenticatedMisOrdenesRoute,
   AuthenticatedOperarioRoute: AuthenticatedOperarioRoute,
+  AuthenticatedRegistroOrdenesRoute: AuthenticatedRegistroOrdenesRoute,
   AuthenticatedReportarRoute: AuthenticatedReportarRoute,
   AuthenticatedSupervisorRoute: AuthenticatedSupervisorRoute,
   AuthenticatedTecnicoRoute: AuthenticatedTecnicoRoute,
   AuthenticatedMaquinaCodigoRoute: AuthenticatedMaquinaCodigoRoute,
   AuthenticatedOrdenIdRoute: AuthenticatedOrdenIdRoute,
+  AuthenticatedReportesCodigoRoute: AuthenticatedReportesCodigoRoute,
   AuthenticatedMaquinaCodigoHistorialRoute:
     AuthenticatedMaquinaCodigoHistorialRoute,
 }

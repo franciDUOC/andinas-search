@@ -6,10 +6,10 @@ export const Route = createFileRoute("/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Andinas Search · Mantenimiento Manufacturas Andina" },
-      { name: "description", content: "Sistema de mantenimiento de planta de Manufacturas Andina." },
-      { property: "og:title", content: "Andinas Search" },
-      { property: "og:description", content: "Sistema de mantenimiento de planta de Manufacturas Andina." },
+      { title: "Gestor de Mantenimiento · Planta industrial" }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+      { name: "description", content: "Sistema genérico de gestión de mantenimiento para plantas industriales." },
+      { property: "og:title", content: "Gestor de Mantenimiento" },
+      { property: "og:description", content: "Sistema genérico de gestión de mantenimiento para plantas industriales." },
     ],
   }),
   beforeLoad: async () => {

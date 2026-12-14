@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useState, type ReactNode } from "react";
-import { Bell, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Bell, ClipboardList, History, MapPin, UserCog } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { exigirRol } from "@/lib/guard";
 import {
@@ -50,7 +51,7 @@ export const Route = createFileRoute("/_authenticated/supervisor")({
     ]),
   head: () => ({
     meta: [
-      { title: "Panel de máquinas · Andinas Search" },
+      { title: "Panel de máquinas · Gestor de Mantenimiento" }, { property: "og:title", content: "Panel de máquinas · Gestor de Mantenimiento" }, { property: "og:description", content: "Estado en tiempo real de las máquinas de la planta." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       { name: "description", content: "Estado en tiempo real de las máquinas de la planta." },
     ],
   }),
@@ -114,6 +115,10 @@ function PanelMaquinas() {
         </div>
       </div>
 
+      <Button asChild variant="outline" className="min-h-14 w-full whitespace-normal text-lg sm:w-auto">
+        <Link to="/registro-ordenes"><History /> Registro de órdenes completadas</Link>
+      </Button>
+
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {FILTROS.map((f) => {
           const activo = filtro === f.valor;
@@ -156,10 +161,9 @@ function PanelMaquinas() {
             const estado = estadoDe(m.estado);
             return (
               <li key={m.id} className="flex">
-                <Tarjeta
-                  onClick={estado === "rojo" ? () => setSeleccionada(m) : undefined}
+                <div
                   className={cn(
-                    "flex w-full flex-col gap-4 rounded-2xl border-2 border-l-8 bg-card p-5 text-left",
+                    "flex w-full flex-col gap-4 rounded-2xl border-2 border-l-8 bg-card p-5",
                     BORDE_ESTADO[estado],
                   )}
                 >
@@ -176,7 +180,7 @@ function PanelMaquinas() {
                   </div>
                   <div
                     className={cn(
-                      "mt-auto flex min-h-14 items-center gap-3 rounded-xl px-4 py-3 text-xl font-bold",
+                      "flex min-h-14 items-center gap-3 rounded-xl px-4 py-3 text-xl font-bold",
                       COLOR_ESTADO[estado],
                     )}
                   >
@@ -186,12 +190,19 @@ function PanelMaquinas() {
                     />
                     {TEXTO_ESTADO[estado]}
                   </div>
-                  {estado === "rojo" && (
-                    <span className="text-lg font-bold text-estado-detenida underline underline-offset-4">
-                      Ver reporte y asignar técnico
-                    </span>
-                  )}
-                </Tarjeta>
+                  <div className="mt-auto space-y-3">
+                    <Button asChild variant="outline" className="min-h-14 w-full text-lg">
+                      <Link to="/reportes/$codigo" params={{ codigo: m.codigo }}>
+                        <ClipboardList /> Ver reportes
+                      </Link>
+                    </Button>
+                    {estado === "rojo" && (
+                      <Button className="min-h-14 w-full text-lg" onClick={() => setSeleccionada(m)}>
+                        <UserCog /> Asignar técnico
+                      </Button>
+                    )}
+                  </div>
+                </div>
               </li>
             );
           })}
@@ -200,30 +211,5 @@ function PanelMaquinas() {
 
       <DetalleMaquinaRoja maquina={seleccionada} onClose={() => setSeleccionada(null)} />
     </div>
-  );
-}
-
-/** Las máquinas en rojo se pueden tocar para ver su reporte; las demás son solo informativas. */
-function Tarjeta({
-  onClick,
-  className,
-  children,
-}: {
-  onClick?: (() => void) | undefined;
-  className: string;
-  children: ReactNode;
-}) {
-  if (!onClick) return <div className={className}>{children}</div>;
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        className,
-        "cursor-pointer transition-shadow hover:shadow-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring",
-      )}
-    >
-      {children}
-    </button>
   );
 }
