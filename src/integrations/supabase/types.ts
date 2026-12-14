@@ -24,6 +24,7 @@ export type Database = {
           reportado_por: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           creado_en?: string
           descripcion?: string | null
@@ -69,6 +70,7 @@ export type Database = {
           nombre: string
           ubicacion: string
         }
+        ComputedFields: never
         Insert: {
           codigo: string
           creado_en?: string
@@ -95,6 +97,7 @@ export type Database = {
           id: string
           nombre_completo: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -113,6 +116,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -137,6 +141,7 @@ export type Database = {
           machine_id: string
           tecnico_id: string
         }
+        ComputedFields: never
         Insert: {
           anomaly_report_id: string
           asignado_por: string
