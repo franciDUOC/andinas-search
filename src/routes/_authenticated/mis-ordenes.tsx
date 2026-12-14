@@ -16,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/mis-ordenes")({
     context.queryClient.ensureQueryData(ordenesQuery(context.sesion.userId)),
   head: () => ({
     meta: [
-      { title: "Mis órdenes · Andinas Search" }, { property: "og:title", content: "Mis órdenes · Andinas Search" }, { property: "og:description", content: "Órdenes de trabajo asignadas al técnico." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+      { title: "Mis órdenes · Gestor de Mantenimiento" }, { property: "og:title", content: "Mis órdenes · Gestor de Mantenimiento" }, { property: "og:description", content: "Órdenes de trabajo asignadas al técnico." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       { name: "description", content: "Órdenes de trabajo asignadas al técnico." },
     ],
   }),

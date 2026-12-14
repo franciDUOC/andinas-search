@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_authenticated/orden/$id")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(ordenQuery(params.id)),
   head: () => ({
     meta: [
-      { title: "Detalle de orden · Andinas Search" }, { property: "og:title", content: "Detalle de orden · Andinas Search" }, { property: "og:description", content: "Detalle de la orden de trabajo del técnico." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+      { title: "Detalle de orden · Gestor de Mantenimiento" }, { property: "og:title", content: "Detalle de orden · Gestor de Mantenimiento" }, { property: "og:description", content: "Detalle de la orden de trabajo del técnico." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
       { name: "description", content: "Detalle de la orden de trabajo del técnico." },
     ],
   }),

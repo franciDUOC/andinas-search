@@ -13,10 +13,10 @@ export const Route = createFileRoute("/_authenticated/registro-ordenes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(registroOrdenesQuery),
   head: () => ({
     meta: [
-      { title: "Registro de órdenes completadas · Andinas Search" },
-      { name: "description", content: "Registro de trabajos completados, técnicos y causas de falla de Manufacturas Andina." },
-      { property: "og:title", content: "Registro de órdenes completadas · Andinas Search" },
-      { property: "og:description", content: "Registro de trabajos completados, técnicos y causas de falla de Manufacturas Andina." },
+      { title: "Registro de órdenes completadas · Gestor de Mantenimiento" },
+      { name: "description", content: "Registro de trabajos completados, técnicos y causas de falla de la planta." },
+      { property: "og:title", content: "Registro de órdenes completadas · Gestor de Mantenimiento" },
+      { property: "og:description", content: "Registro de trabajos completados, técnicos y causas de falla de la planta." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

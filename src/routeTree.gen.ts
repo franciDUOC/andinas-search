@@ -22,6 +22,7 @@ import { Route as AuthenticatedSupervisorRouteImport } from './routes/_authentic
 import { Route as AuthenticatedTecnicoRouteImport } from './routes/_authenticated/tecnico'
 import { Route as AuthenticatedMaquinaCodigoRouteImport } from './routes/_authenticated/maquina.$codigo'
 import { Route as AuthenticatedOrdenIdRouteImport } from './routes/_authenticated/orden.$id'
+import { Route as AuthenticatedReportesCodigoRouteImport } from './routes/_authenticated/reportes.$codigo'
 import { Route as AuthenticatedMaquinaCodigoHistorialRouteImport } from './routes/_authenticated/maquina.$codigo_.historial'
 
 const IndexRoute = IndexRouteImport.update({
@@ -90,6 +91,12 @@ const AuthenticatedOrdenIdRoute = AuthenticatedOrdenIdRouteImport.update({
   path: '/orden/$id',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedReportesCodigoRoute =
+  AuthenticatedReportesCodigoRouteImport.update({
+    id: '/reportes/$codigo',
+    path: '/reportes/$codigo',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMaquinaCodigoHistorialRoute =
   AuthenticatedMaquinaCodigoHistorialRouteImport.update({
     id: '/maquina/$codigo_/historial',
@@ -110,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/tecnico': typeof AuthenticatedTecnicoRoute
   '/maquina/$codigo': typeof AuthenticatedMaquinaCodigoRoute
   '/orden/$id': typeof AuthenticatedOrdenIdRoute
+  '/reportes/$codigo': typeof AuthenticatedReportesCodigoRoute
   '/maquina/$codigo/historial': typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 export interface FileRoutesByTo {
@@ -125,6 +133,7 @@ export interface FileRoutesByTo {
   '/tecnico': typeof AuthenticatedTecnicoRoute
   '/maquina/$codigo': typeof AuthenticatedMaquinaCodigoRoute
   '/orden/$id': typeof AuthenticatedOrdenIdRoute
+  '/reportes/$codigo': typeof AuthenticatedReportesCodigoRoute
   '/maquina/$codigo/historial': typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 export interface FileRoutesById {
@@ -142,6 +151,7 @@ export interface FileRoutesById {
   '/_authenticated/tecnico': typeof AuthenticatedTecnicoRoute
   '/_authenticated/maquina/$codigo': typeof AuthenticatedMaquinaCodigoRoute
   '/_authenticated/orden/$id': typeof AuthenticatedOrdenIdRoute
+  '/_authenticated/reportes/$codigo': typeof AuthenticatedReportesCodigoRoute
   '/_authenticated/maquina/$codigo_/historial': typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 export interface FileRouteTypes {
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/tecnico'
     | '/maquina/$codigo'
     | '/orden/$id'
+    | '/reportes/$codigo'
     | '/maquina/$codigo/historial'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/tecnico'
     | '/maquina/$codigo'
     | '/orden/$id'
+    | '/reportes/$codigo'
     | '/maquina/$codigo/historial'
   id:
     | '__root__'
@@ -190,6 +202,7 @@ export interface FileRouteTypes {
     | '/_authenticated/tecnico'
     | '/_authenticated/maquina/$codigo'
     | '/_authenticated/orden/$id'
+    | '/_authenticated/reportes/$codigo'
     | '/_authenticated/maquina/$codigo_/historial'
   fileRoutesById: FileRoutesById
 }
@@ -292,6 +305,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOrdenIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reportes/$codigo': {
+      id: '/_authenticated/reportes/$codigo'
+      path: '/reportes/$codigo'
+      fullPath: '/reportes/$codigo'
+      preLoaderRoute: typeof AuthenticatedReportesCodigoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/maquina/$codigo_/historial': {
       id: '/_authenticated/maquina/$codigo_/historial'
       path: '/maquina/$codigo/historial'
@@ -313,6 +333,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedTecnicoRoute: typeof AuthenticatedTecnicoRoute
   AuthenticatedMaquinaCodigoRoute: typeof AuthenticatedMaquinaCodigoRoute
   AuthenticatedOrdenIdRoute: typeof AuthenticatedOrdenIdRoute
+  AuthenticatedReportesCodigoRoute: typeof AuthenticatedReportesCodigoRoute
   AuthenticatedMaquinaCodigoHistorialRoute: typeof AuthenticatedMaquinaCodigoHistorialRoute
 }
 
@@ -327,6 +348,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedTecnicoRoute: AuthenticatedTecnicoRoute,
   AuthenticatedMaquinaCodigoRoute: AuthenticatedMaquinaCodigoRoute,
   AuthenticatedOrdenIdRoute: AuthenticatedOrdenIdRoute,
+  AuthenticatedReportesCodigoRoute: AuthenticatedReportesCodigoRoute,
   AuthenticatedMaquinaCodigoHistorialRoute:
     AuthenticatedMaquinaCodigoHistorialRoute,
 }
